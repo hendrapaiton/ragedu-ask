@@ -1,0 +1,23 @@
+[package]
+name = "ragedu-ask"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "ragedu-ask"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+rig = { version = "=0.47.2", default-features = false, features = ["reqwest", "rustls", "agent"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[dev-dependencies]
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+[lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
